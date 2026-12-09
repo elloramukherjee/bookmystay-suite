@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { AlertTriangle, Building2, Clock, CreditCard, FlaskConical, Landmark, Loader2, Lock, Smartphone } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router';
+import { BookingSteps } from '../../components/BookingSteps';
 import { Button } from '../../components/Button';
 import { EmptyState } from '../../components/EmptyState';
 import { LoadingSkeleton } from '../../components/LoadingSkeleton';
@@ -157,9 +158,10 @@ export function PaymentPage() {
 
   return (
     <div className="page-container pt-6 pb-16">
+      <BookingSteps current={2} className="mb-5" />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="eyebrow text-terracotta">Step 2 · Instant zero-fee payment</p>
+          <p className="eyebrow-gold mb-1">Step 2 · Instant zero-fee payment</p>
           <h1 className="text-headline-md lg:text-headline-lg">Pay securely</h1>
           <p className="text-body-sm text-slate">
             Booking <span className="num font-semibold text-ink">{b.reference}</span> · {b.roomTypeName} · {formatDay(b.checkIn)} → {formatDay(b.checkOut)}
@@ -169,7 +171,7 @@ export function PaymentPage() {
           <p
             className={cn(
               'inline-flex items-center gap-2 rounded-full px-4 py-2 text-label-md',
-              countdown.ms < 120_000 ? 'bg-danger-50 text-danger' : 'bg-terracotta-50 text-terracotta',
+              countdown.ms < 120_000 ? 'bg-danger-50 text-danger' : 'bg-terracotta-50 text-terracotta ring-1 ring-gold/30',
             )}
             role="timer"
             aria-live="off"
@@ -180,7 +182,7 @@ export function PaymentPage() {
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_380px]">
-        <section className="card flex flex-col gap-5 p-5 lg:p-6" aria-labelledby="pay-title">
+        <section className="card-elevated flex flex-col gap-5 p-5 lg:p-8" aria-labelledby="pay-title">
           <h2 id="pay-title" className="sr-only">
             Payment method
           </h2>
@@ -213,8 +215,12 @@ export function PaymentPage() {
                   setPayment(null);
                 }}
                 className={cn(
-                  'flex flex-col items-center gap-1 rounded-lg border-[1.5px] px-2 py-3 text-label-md',
-                  method === m.key ? (m.key === 'upi' ? 'border-upi bg-upi-50 text-upi' : 'border-forest bg-forest-50 text-forest') : 'border-line text-slate',
+                  'flex flex-col items-center gap-1 rounded-xl border-[1.5px] px-2 py-3.5 text-label-md transition-[transform,box-shadow,border-color,background-color] duration-300',
+                  method === m.key
+                    ? m.key === 'upi'
+                      ? '-translate-y-0.5 border-upi bg-upi-50 text-upi shadow-[0_12px_24px_-14px_rgba(95,37,159,0.7)]'
+                      : '-translate-y-0.5 border-forest bg-forest-50 text-forest shadow-float'
+                    : 'border-line bg-white text-slate hover:-translate-y-0.5 hover:border-forest/40 hover:shadow-soft',
                 )}
               >
                 <m.icon className="size-5" aria-hidden />
@@ -235,8 +241,8 @@ export function PaymentPage() {
                     onClick={() => setUpiApp(app)}
                     aria-pressed={upiApp === app}
                     className={cn(
-                      'rounded-lg border-[1.5px] px-3 py-3 text-label-md',
-                      upiApp === app ? 'border-upi bg-upi-50 text-upi' : 'border-line text-ink',
+                      'rounded-xl border-[1.5px] px-3 py-3 text-label-md transition-[border-color,background-color,box-shadow] duration-200',
+                      upiApp === app ? 'border-upi bg-upi-50 text-upi shadow-soft' : 'border-line bg-white text-ink hover:border-upi/40',
                     )}
                   >
                     {app}
@@ -274,7 +280,7 @@ export function PaymentPage() {
               </Button>
             </>
           ) : (
-            <div className="flex flex-col gap-3 rounded-lg border border-line p-4" aria-live="polite">
+            <div className="flex flex-col gap-3 rounded-xl border border-line bg-parchment/60 p-4" aria-live="polite">
               <p className="flex items-center gap-2 text-label-lg text-ink">
                 {waiting && <Loader2 className="size-4 animate-spin text-upi" aria-hidden />}
                 {waiting ? 'Waiting for payment confirmation…' : 'Payment received'}
@@ -326,7 +332,8 @@ export function PaymentPage() {
         </section>
 
         <aside className="lg:sticky lg:top-28 lg:self-start" aria-label="Price summary">
-          <div className="card p-5">
+          <div className="card-elevated relative overflow-hidden p-5 lg:p-6">
+            <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-champagne via-gold to-champagne" aria-hidden />
             <div className="flex items-center justify-between gap-2">
               <p className="eyebrow">Booking summary</p>
               <StatusBadge tone="warning">Awaiting payment</StatusBadge>

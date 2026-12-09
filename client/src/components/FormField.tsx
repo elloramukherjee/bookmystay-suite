@@ -2,7 +2,7 @@ import { forwardRef, useId, type InputHTMLAttributes, type ReactNode, type Selec
 import { cn } from '../utils/format';
 
 const CONTROL =
-  'w-full rounded-lg border-[1.5px] border-line-strong bg-white px-3.5 text-body-md text-ink placeholder:text-sage transition-colors focus:border-forest focus:outline-none disabled:bg-parchment-alt disabled:text-sage aria-[invalid=true]:border-danger';
+  'w-full rounded-xl border-[1.5px] border-line-strong bg-white/90 px-3.5 text-body-md text-ink shadow-[0_1px_2px_rgba(10,20,40,0.04)_inset] placeholder:text-sage transition-[border-color,box-shadow] duration-200 hover:border-forest/40 focus:border-forest focus:shadow-[0_0_0_4px_rgba(201,164,92,0.18)] focus:outline-none disabled:bg-parchment-alt disabled:text-sage aria-[invalid=true]:border-danger';
 
 interface FieldShellProps {
   label: string;

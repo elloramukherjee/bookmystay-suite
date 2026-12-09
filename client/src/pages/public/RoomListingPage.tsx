@@ -44,7 +44,10 @@ export function RoomListingPage() {
   return (
     <div className="page-container pb-16">
       <div className="flex items-center gap-2 pt-5 pb-4">
-        <Link to={`/h/${h.slug}`} className="inline-flex items-center gap-1 text-label-md text-forest">
+        <Link
+          to={`/h/${h.slug}`}
+          className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white/80 px-3.5 py-2 text-label-md text-forest shadow-soft backdrop-blur transition-[transform,border-color] hover:-translate-x-0.5 hover:border-forest/40"
+        >
           <ArrowLeft className="size-4" aria-hidden /> {h.name}
         </Link>
       </div>
@@ -57,11 +60,12 @@ export function RoomListingPage() {
         onSearch={(s) => setParams(new URLSearchParams(stayQueryString(s)), { replace: true })}
       />
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_320px]">
+      <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_320px]">
         <section aria-labelledby="results-title" aria-busy={search.isFetching}>
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <h1 id="results-title" className="text-headline-md">
+              <p className="eyebrow-gold mb-2">Live rates · Book direct</p>
+              <h1 id="results-title" className="text-headline-md lg:text-headline-lg">
                 Available rooms
               </h1>
               <p className="text-body-sm text-slate">
@@ -69,7 +73,7 @@ export function RoomListingPage() {
               </p>
             </div>
             {search.data && (
-              <p className="text-label-md text-terracotta">
+              <p className="rounded-full bg-terracotta-50 px-3 py-1 text-label-md text-terracotta ring-1 ring-gold/30">
                 {bookableCount ? `${bookableCount} room type${bookableCount > 1 ? 's' : ''} available` : 'Fully booked for these dates'}
               </p>
             )}
@@ -84,8 +88,10 @@ export function RoomListingPage() {
                   aria-selected={filter === f.id}
                   onClick={() => setFilter(f.id)}
                   className={cn(
-                    'shrink-0 rounded-full border px-4 py-2 text-label-md transition-colors',
-                    filter === f.id ? 'border-forest bg-forest text-white' : 'border-line bg-white text-slate hover:border-forest',
+                    'shrink-0 rounded-full border px-4 py-2 text-label-md transition-[background-color,border-color,color,box-shadow] duration-300',
+                    filter === f.id
+                      ? 'border-forest bg-forest text-white shadow-[0_8px_18px_-10px_rgba(10,20,40,0.7)]'
+                      : 'border-line bg-white/80 text-slate hover:border-forest/50 hover:text-forest',
                   )}
                 >
                   {f.name}
@@ -94,7 +100,7 @@ export function RoomListingPage() {
             </div>
           )}
 
-          <div className="mt-5 flex flex-col gap-5">
+          <div className="mt-6 flex flex-col gap-6">
             {search.isLoading ? (
               <LoadingSkeleton variant="card" count={2} label="Checking live availability" />
             ) : search.error ? (
@@ -152,25 +158,27 @@ export function RoomListingPage() {
         </section>
 
         <aside className="flex flex-col gap-4 lg:sticky lg:top-28 lg:self-start" aria-label="Why book direct">
-          <div className="card p-5">
-            <h2 className="text-headline-sm">Booking direct with {h.name}</h2>
-            <ul className="mt-3 flex flex-col gap-3 text-body-sm text-slate">
+          <div className="relative overflow-hidden rounded-[var(--radius-card)] bg-gradient-to-br from-forest via-forest-deep to-midnight p-6 text-white shadow-lift">
+            <div className="orb -top-16 -right-12 size-48 bg-gold/25" aria-hidden />
+            <p className="eyebrow-gold relative text-champagne">Why book direct</p>
+            <h2 className="relative mt-2 text-headline-sm text-white">Booking direct with {h.name}</h2>
+            <ul className="relative mt-4 flex flex-col gap-3 text-body-sm text-forest-100">
               <li className="flex gap-2">
-                <ShieldCheck className="size-4 shrink-0 text-emerald" aria-hidden />
+                <ShieldCheck className="size-4 shrink-0 text-gold" aria-hidden />
                 {h.policies.directDiscountPercent}% direct-booking saving is already included in every price shown.
               </li>
               <li className="flex gap-2">
-                <ShieldCheck className="size-4 shrink-0 text-emerald" aria-hidden />
+                <ShieldCheck className="size-4 shrink-0 text-gold" aria-hidden />
                 GST is shown separately. No convenience fee on UPI.
               </li>
               {h.policies.freeCancellationHours > 0 && (
                 <li className="flex gap-2">
-                  <ShieldCheck className="size-4 shrink-0 text-emerald" aria-hidden />
+                  <ShieldCheck className="size-4 shrink-0 text-gold" aria-hidden />
                   Free cancellation up to {h.policies.freeCancellationHours} hours before check-in.
                 </li>
               )}
               <li className="flex gap-2">
-                <Wifi className="size-4 shrink-0 text-emerald" aria-hidden />
+                <Wifi className="size-4 shrink-0 text-gold" aria-hidden />
                 Instant confirmation on WhatsApp.
               </li>
             </ul>

@@ -189,7 +189,7 @@ export function GuestCRMPage() {
                   }}
                   className={cn(
                     'shrink-0 rounded-full border px-4 py-2 text-label-md',
-                    tab === t.key ? 'border-forest bg-forest text-white' : 'border-line bg-white text-slate',
+                    tab === t.key ? 'border-forest bg-forest text-white shadow-[0_8px_18px_-10px_rgba(10,20,40,0.7)]' : 'border-line bg-white text-slate',
                   )}
                 >
                   {t.label}

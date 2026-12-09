@@ -9,17 +9,26 @@
   --font-serif: 'Noto Serif', Georgia, 'Times New Roman', serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
-  --color-forest: #1d3327;
-  --color-forest-deep: #071e13;
-  --color-forest-soft: #354c3f;
-  --color-forest-50: #eef4f0;
-  --color-forest-100: #dbeddf;
-  --color-forest-200: #b3cdbb;
+  /*
+   * Palette v2 — "Midnight & Champagne". Token NAMES are kept so every screen restyles consistently:
+   * forest = midnight navy (primary) · terracotta = antique champagne gold (accent; dark enough for text) ·
+   * gold/champagne = decorative metallic accents · parchment = warm ivory / soft beige canvas.
+   */
+  --color-forest: #13213d;
+  --color-forest-deep: #0a1428;
+  --color-forest-soft: #2b3c61;
+  --color-forest-50: #eef1f7;
+  --color-forest-100: #dde3ef;
+  --color-forest-200: #b9c3d9;
 
-  --color-terracotta: #c25e38;
-  --color-terracotta-deep: #9d431f;
-  --color-terracotta-50: #fbefe9;
-  --color-terracotta-100: #ffdbcf;
+  --color-terracotta: #8f6a2c;
+  --color-terracotta-deep: #6e5020;
+  --color-terracotta-50: #f8f0e0;
+  --color-terracotta-100: #efdfbd;
+
+  --color-gold: #c9a45c;
+  --color-champagne: #e8d5a9;
+  --color-midnight: #070d1c;
 
   --color-upi: #5f259f;
   --color-upi-50: #f3ecfa;
@@ -27,26 +36,30 @@
   --color-emerald: #15803d;
   --color-emerald-50: #e9f6ee;
 
-  --color-parchment: #faf8f4;
-  --color-parchment-alt: #f4f1ea;
+  --color-parchment: #faf7f1;
+  --color-parchment-alt: #f2ece0;
   --color-card: #ffffff;
-  --color-line: #e5e0d8;
-  --color-line-strong: #d8d3ca;
+  --color-line: #e8e0d1;
+  --color-line-strong: #d8ccb7;
 
-  --color-ink: #101f17;
-  --color-slate: #4a5a50;
-  --color-sage: #718077;
+  --color-ink: #0e1628;
+  --color-slate: #4a5469;
+  --color-sage: #6b7388;
 
   --color-danger: #ba1a1a;
   --color-danger-50: #ffdad6;
   --color-warning: #b45309;
   --color-warning-50: #fef3c7;
 
-  --shadow-ambient: 0 8px 24px -4px rgba(29, 51, 39, 0.08);
-  --shadow-soft: 0 1px 8px rgba(0, 0, 0, 0.04);
+  /* Layered depth: a tight contact shadow plus a wide, soft ambient one. */
+  --shadow-ambient: 0 1px 2px rgba(10, 20, 40, 0.04), 0 12px 32px -8px rgba(10, 20, 40, 0.12);
+  --shadow-soft: 0 1px 2px rgba(10, 20, 40, 0.04), 0 4px 14px -4px rgba(10, 20, 40, 0.06);
+  --shadow-float: 0 2px 4px rgba(10, 20, 40, 0.04), 0 24px 48px -12px rgba(10, 20, 40, 0.22);
+  --shadow-lift: 0 4px 8px rgba(10, 20, 40, 0.05), 0 36px 64px -16px rgba(10, 20, 40, 0.3);
+  --shadow-gold: 0 10px 30px -10px rgba(201, 164, 92, 0.6);
 
-  --radius-card: 0.5rem;
-  --radius-sheet: 1.5rem;
+  --radius-card: 1.25rem;
+  --radius-sheet: 1.75rem;
 
   /* Typography scale (DESIGN.md) */
   --text-display-lg: 48px;
@@ -86,6 +99,8 @@
   --animate-fade-in: fade-in 160ms ease-out;
   --animate-slide-up: slide-up 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
   --animate-shimmer: shimmer 1.4s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 11s ease-in-out infinite;
 
   @keyframes fade-in {
     from { opacity: 0; }
@@ -94,6 +109,10 @@
   @keyframes slide-up {
     from { opacity: 0; transform: translateY(12px); }
     to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -12px, 0); }
   }
   @keyframes shimmer {
     from { background-position: -200% 0; }
@@ -117,12 +136,23 @@
   body {
     @apply bg-parchment text-ink font-sans text-body-md antialiased;
     overscroll-behavior-y: none;
+    overflow-x: clip;
+    /* Soft, warm ambient light behind every page. */
+    background-image:
+      radial-gradient(1200px 600px at 100% -10%, rgba(232, 213, 169, 0.28), transparent 60%),
+      radial-gradient(900px 500px at -10% 10%, rgba(185, 195, 217, 0.22), transparent 60%);
+    background-attachment: fixed;
   }
   h1, h2, h3, h4 {
     @apply font-serif text-forest;
+    text-wrap: balance;
+  }
+  ::selection {
+    background: var(--color-champagne);
+    color: var(--color-forest-deep);
   }
   :focus-visible {
-    outline: 2px solid var(--color-forest);
+    outline: 2px solid var(--color-gold);
     outline-offset: 2px;
   }
   /* Prices & numbers always in the sans face for even numeral baselines. */
@@ -133,19 +163,43 @@
 
 @layer components {
   .card {
-    @apply rounded-[var(--radius-card)] border border-line bg-card;
+    @apply rounded-[var(--radius-card)] border border-line/80 bg-card shadow-soft;
   }
   .card-elevated {
-    @apply rounded-[var(--radius-card)] border border-line bg-card shadow-ambient;
+    @apply rounded-[var(--radius-card)] border border-white/70 bg-card shadow-float;
+  }
+  /* Frosted glass — for surfaces floating over imagery or gradients. */
+  .glass {
+    @apply border border-white/60 bg-white/70 shadow-float backdrop-blur-xl backdrop-saturate-150;
+  }
+  .glass-dark {
+    @apply border border-white/15 bg-forest-deep/45 text-white shadow-float backdrop-blur-xl backdrop-saturate-150;
+  }
+  /* Interactive card: lifts toward the viewer on hover. */
+  .card-hover {
+    @apply transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] hover:-translate-y-1.5 hover:shadow-lift;
   }
   .eyebrow {
-    @apply text-label-sm uppercase text-sage;
+    @apply text-label-sm uppercase tracking-[0.18em] text-sage;
+  }
+  .eyebrow-gold {
+    @apply inline-flex items-center gap-2 text-label-sm uppercase tracking-[0.22em] text-terracotta;
+  }
+  .eyebrow-gold::before {
+    content: '';
+    @apply h-px w-8 bg-gradient-to-r from-transparent to-gold;
+  }
+  .text-gradient-gold {
+    @apply bg-gradient-to-r from-champagne via-gold to-champagne bg-clip-text text-transparent;
+  }
+  .gold-rule {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-gold/60 to-transparent;
   }
   .page-container {
     @apply mx-auto w-full max-w-[1280px] px-4 lg:px-10;
   }
   .skeleton {
-    @apply rounded-md bg-[linear-gradient(90deg,var(--color-parchment-alt)_25%,#ebe6dd_50%,var(--color-parchment-alt)_75%)] bg-[length:200%_100%] animate-shimmer;
+    @apply rounded-md bg-[linear-gradient(90deg,var(--color-parchment-alt)_25%,#e9e1d2_50%,var(--color-parchment-alt)_75%)] bg-[length:200%_100%] animate-shimmer;
   }
   .scrollbar-none {
     scrollbar-width: none;
@@ -153,11 +207,75 @@
   .scrollbar-none::-webkit-scrollbar {
     display: none;
   }
+
+  /* --- 3D: perspective tilt (driven by <Tilt>, which sets --rx/--ry/--mx/--my) --- */
+  .tilt {
+    transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
+    transform-style: preserve-3d;
+    transition: transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    will-change: transform;
+  }
+  .tilt[data-active='true'] {
+    transition: transform 120ms linear, box-shadow 400ms ease;
+  }
+  /* Specular highlight that follows the pointer. */
+  .tilt-glare {
+    @apply pointer-events-none absolute inset-0 z-10 rounded-[inherit] opacity-0 transition-opacity duration-500;
+    background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.28), transparent 40%);
+  }
+  .tilt[data-active='true'] .tilt-glare {
+    @apply opacity-100;
+  }
+  .depth-1 {
+    transform: translateZ(24px);
+  }
+  .depth-2 {
+    transform: translateZ(48px);
+  }
+
+  /* --- Scroll reveal (driven by <Reveal>) --- */
+  .reveal {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.985);
+    transition: opacity 900ms cubic-bezier(0.2, 0.8, 0.2, 1), transform 900ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .reveal[data-visible='true'] {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Decorative blurred light orbs for hero/auth backdrops. */
+  .orb {
+    @apply pointer-events-none absolute rounded-full blur-3xl;
+  }
+  .grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+  }
+}
+
+/* Touch screens and small viewports get flat cards: no tilt, no hover-only effects. */
+@media (hover: none), (max-width: 767px) {
+  .tilt {
+    transform: none !important;
+  }
+  .depth-1,
+  .depth-2 {
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .tilt,
+  [data-parallax] {
+    transform: none !important;
   }
 }

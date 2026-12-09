@@ -32,7 +32,8 @@ export function DateRangePicker({ checkIn, checkOut, onChange, min, max, maxNigh
     onChange({ checkIn, checkOut: value });
   };
 
-  const box = 'flex flex-col gap-1 rounded-lg border-[1.5px] border-line-strong bg-white px-3.5 py-2 focus-within:border-forest';
+  const box =
+    'flex flex-col gap-1 rounded-xl border-[1.5px] border-line-strong bg-white/90 px-3.5 py-2 transition-[border-color,box-shadow] hover:border-forest/40 focus-within:border-forest focus-within:shadow-[0_0_0_4px_rgba(201,164,92,0.18)]';
   return (
     <div>
       <div className={cn('grid grid-cols-2 gap-2', compact ? '' : 'sm:gap-3')}>

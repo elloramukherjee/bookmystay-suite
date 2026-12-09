@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { z } from 'zod';
+import { BookingSteps } from '../../components/BookingSteps';
 import { Button } from '../../components/Button';
 import { EmptyState } from '../../components/EmptyState';
 import { TextAreaField, TextField } from '../../components/FormField';
@@ -114,18 +115,22 @@ export function BookingPage() {
 
   return (
     <div className="page-container pt-5 pb-32 lg:pb-16">
-      <Link to={backToRooms} className="inline-flex items-center gap-1 text-label-md text-forest">
+      <BookingSteps current={1} className="mb-5" />
+      <Link
+        to={backToRooms}
+        className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white/80 px-3.5 py-2 text-label-md text-forest shadow-soft backdrop-blur transition-[transform,border-color] hover:-translate-x-0.5 hover:border-forest/40"
+      >
         <ArrowLeft className="size-4" aria-hidden /> Change room
       </Link>
-      <h1 className="mt-3 text-headline-md lg:text-headline-lg">Almost there</h1>
+      <h1 className="mt-4 text-headline-md lg:text-headline-lg">Almost there</h1>
       <p className="text-body-md text-slate">
         {result.roomType.name} at {h.name} · {formatDay(stay.checkIn)} → {formatDay(stay.checkOut)} · {describeGuests(stay)}
       </p>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_380px]">
-        <form id="guest-details" onSubmit={handleSubmit((v) => create.mutate(v))} noValidate className="card flex flex-col gap-5 p-5 lg:p-6">
+        <form id="guest-details" onSubmit={handleSubmit((v) => create.mutate(v))} noValidate className="card-elevated flex flex-col gap-5 p-5 lg:p-8">
           <div>
-            <p className="eyebrow text-terracotta">Step 1 · Primary guest details</p>
+            <p className="eyebrow-gold">Step 1 · Primary guest details</p>
             <p className="mt-1 text-body-sm text-slate">We only ask for what we need to confirm your stay.</p>
           </div>
 
@@ -172,7 +177,7 @@ export function BookingPage() {
             {...register('specialRequests')}
           />
 
-          <div className="flex flex-col gap-3 rounded-lg bg-parchment-alt/70 p-4">
+          <div className="flex flex-col gap-3 rounded-xl border border-line/70 bg-parchment-alt/60 p-4">
             <label className="flex items-start gap-3 text-body-sm text-ink">
               <input
                 type="checkbox"
@@ -196,7 +201,7 @@ export function BookingPage() {
           </div>
 
           {payAtHotel && (
-            <p className="flex items-start gap-2 rounded-lg bg-emerald-50 px-4 py-3 text-body-sm text-ink">
+            <p className="flex items-start gap-2 rounded-xl border border-emerald/15 bg-emerald-50 px-4 py-3 text-body-sm text-ink">
               <Wallet className="mt-0.5 size-4 shrink-0 text-emerald" aria-hidden />
               <span>
                 <strong>No online payment needed.</strong> Your booking is confirmed right away. Pay{' '}
@@ -206,7 +211,7 @@ export function BookingPage() {
           )}
 
           {cancellation && (
-            <details className="rounded-lg border border-line p-4">
+            <details className="rounded-xl border border-line bg-white/60 p-4">
               <summary className="cursor-pointer text-label-lg text-forest">{cancellation.title}</summary>
               <p className="mt-2 text-body-sm text-slate">{cancellation.body}</p>
             </details>
@@ -226,7 +231,8 @@ export function BookingPage() {
         </form>
 
         <aside className="flex flex-col gap-4 lg:sticky lg:top-28 lg:self-start" aria-label="Price summary">
-          <div className="card p-5">
+          <div className="card-elevated relative overflow-hidden p-5 lg:p-6">
+            <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-champagne via-gold to-champagne" aria-hidden />
             <p className="eyebrow">Your stay</p>
             <p className="mt-1 text-label-lg text-ink">
               Check-in {formatDay(stay.checkIn)} from {formatTime(h.checkInTime)}
@@ -250,7 +256,7 @@ export function BookingPage() {
       </div>
 
       {/* Mobile sticky checkout bar (DESIGN.md: 80px safe area) */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-ambient backdrop-blur lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-white/60 bg-white/80 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-12px_32px_-12px_rgba(10,20,40,0.2)] backdrop-blur-xl lg:hidden">
         <div className="flex items-center justify-between gap-3">
           <div>
             <p className="num text-[20px] font-bold leading-6 text-forest">₹{(option.quote.totalPaise / 100).toLocaleString('en-IN')}</p>

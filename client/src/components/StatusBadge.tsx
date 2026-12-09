@@ -10,10 +10,10 @@ const TONES: Record<BadgeTone, string> = {
   info: 'bg-forest-50 text-forest',
   neutral: 'bg-parchment-alt text-slate',
   upi: 'bg-upi-50 text-upi',
-  accent: 'bg-terracotta text-white',
-  forest: 'bg-forest text-white',
+  accent: 'bg-gradient-to-br from-champagne to-gold text-forest-deep shadow-gold',
+  forest: 'bg-forest/90 text-white backdrop-blur',
   // "Trust Verified Stamp": parchment pill with forest text (DESIGN.md)
-  trust: 'bg-parchment-alt text-forest',
+  trust: 'bg-parchment-alt text-forest ring-1 ring-gold/30',
 };
 
 interface StatusBadgeProps {

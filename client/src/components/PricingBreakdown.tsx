@@ -23,7 +23,7 @@ export function PricingBreakdown({ amounts, nights, rooms, roomName, className, 
   const row = 'flex items-baseline justify-between gap-4 text-body-sm';
 
   return (
-    <div className={cn('rounded-lg bg-parchment-alt/60 p-4', className)}>
+    <div className={cn('rounded-xl border border-line/60 bg-parchment-alt/50 p-4', className)}>
       {roomName && (
         <div className="mb-3 flex items-baseline justify-between gap-2">
           <p className="text-label-lg text-forest">{roomName}</p>
@@ -68,7 +68,7 @@ export function PricingBreakdown({ amounts, nights, rooms, roomName, className, 
           <p className="text-label-sm uppercase text-sage">Total payable · GST included</p>
         </div>
         {showOtaSaving && otaSaving > 0 && (
-          <span className="inline-flex items-center gap-1 rounded-full bg-terracotta px-3 py-1 text-label-sm uppercase text-white">
+          <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-br from-champagne to-gold px-3 py-1 text-label-sm uppercase text-forest-deep shadow-gold">
             <BadgeCheck className="size-3.5" aria-hidden />
             {formatINR(otaSaving)} lower than OTA
           </span>

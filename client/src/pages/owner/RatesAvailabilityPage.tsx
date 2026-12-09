@@ -92,7 +92,7 @@ function EditSheet({ target, onClose }: { target: EditTarget; onClose: () => voi
                 onClick={() => setWeekdays((w) => (w.includes(i) ? w.filter((x) => x !== i) : [...w, i]))}
                 className={cn(
                   'h-9 rounded-full border px-3 text-label-md',
-                  weekdays.includes(i) ? 'border-forest bg-forest text-white' : 'border-line text-slate',
+                  weekdays.includes(i) ? 'border-forest bg-forest text-white shadow-[0_8px_18px_-10px_rgba(10,20,40,0.7)]' : 'border-line text-slate',
                 )}
               >
                 {d}

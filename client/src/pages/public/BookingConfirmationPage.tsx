@@ -3,6 +3,7 @@ import { CalendarCheck2, CheckCircle2, Clock, Copy, MapPin, MessageCircle, Spark
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { BookingStatusBadge, PaymentStatusBadge } from '../../components/BookingStatus';
+import { BookingSteps } from '../../components/BookingSteps';
 import { Button } from '../../components/Button';
 import { ConfirmDialog } from '../../components/ConfirmDialog';
 import { EmptyState } from '../../components/EmptyState';
@@ -85,10 +86,15 @@ export function BookingConfirmationPage() {
 
   return (
     <div className="page-container pt-6 pb-16">
+      {confirmed && <BookingSteps current={3} className="mb-5" />}
       {confirmed ? (
-        <section className="flex flex-col items-start gap-3 rounded-[var(--radius-card)] bg-emerald p-6 text-white lg:flex-row lg:items-center lg:justify-between lg:p-8">
-          <div className="flex items-start gap-4">
-            <CheckCircle2 className="size-10 shrink-0" aria-hidden />
+        <section className="relative flex flex-col items-start gap-3 overflow-hidden rounded-[var(--radius-sheet)] bg-gradient-to-br from-forest via-forest-deep to-midnight p-6 text-white shadow-lift animate-slide-up lg:flex-row lg:items-center lg:justify-between lg:p-10">
+          <div className="orb -top-20 -right-10 size-72 bg-gold/25" aria-hidden />
+          <div className="orb -bottom-24 left-1/3 size-64 bg-emerald/25" aria-hidden />
+          <div className="relative flex items-start gap-4">
+            <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-emerald text-white shadow-[0_12px_28px_-10px_rgba(21,128,61,0.8)]">
+              <CheckCircle2 className="size-8" aria-hidden />
+            </span>
             <div>
               <h1 className="text-headline-md text-white">Your stay is confirmed</h1>
               <p className="text-body-md text-white/90">We look forward to welcoming you, {b.guest.name.split(' ')[0]}.</p>
@@ -99,8 +105,8 @@ export function BookingConfirmationPage() {
               )}
             </div>
           </div>
-          <div className="rounded-xl bg-white/15 px-4 py-3">
-            <p className="text-label-sm uppercase text-white/80">Booking reference</p>
+          <div className="glass-dark relative rounded-2xl px-5 py-4">
+            <p className="text-label-sm uppercase tracking-[0.12em] text-champagne/80">Booking reference</p>
             <p className="num flex items-center gap-2 text-headline-sm font-bold tracking-wider text-white">
               {b.reference}
               <button
@@ -115,7 +121,7 @@ export function BookingConfirmationPage() {
           </div>
         </section>
       ) : (
-        <section className="card flex flex-col gap-2 p-6">
+        <section className="card-elevated flex flex-col gap-2 p-6">
           <div className="flex flex-wrap items-center gap-2">
             <BookingStatusBadge status={b.status} />
             <PaymentStatusBadge status={b.paymentStatus} />
@@ -140,20 +146,20 @@ export function BookingConfirmationPage() {
       )}
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_380px]">
-        <section className="card flex flex-col gap-5 p-5 lg:p-6" aria-labelledby="stay-details">
+        <section className="card-elevated flex flex-col gap-5 p-5 lg:p-8" aria-labelledby="stay-details">
           <h2 id="stay-details" className="text-headline-sm">
             {b.hotel.name}
           </h2>
           <MessageStatus b={b} />
           <dl className="grid gap-4 sm:grid-cols-2">
-            <div className="rounded-lg bg-parchment-alt/70 p-4">
+            <div className="rounded-xl border border-line/70 bg-parchment-alt/60 p-4">
               <dt className="flex items-center gap-1.5 text-label-sm uppercase text-sage">
                 <CalendarCheck2 className="size-3.5 text-terracotta" aria-hidden /> Check-in
               </dt>
               <dd className="mt-1 text-label-lg text-ink">{formatDay(b.checkIn, { weekday: 'long', day: 'numeric', month: 'long' })}</dd>
               <dd className="text-body-sm text-slate">from {formatTime(b.hotel.checkInTime)}</dd>
             </div>
-            <div className="rounded-lg bg-parchment-alt/70 p-4">
+            <div className="rounded-xl border border-line/70 bg-parchment-alt/60 p-4">
               <dt className="flex items-center gap-1.5 text-label-sm uppercase text-sage">
                 <Clock className="size-3.5 text-terracotta" aria-hidden /> Check-out
               </dt>

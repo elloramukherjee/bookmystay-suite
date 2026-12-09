@@ -40,11 +40,17 @@ export function GuestBookingLookupPage() {
   }, []);
 
   return (
-    <div className="page-container flex justify-center py-12">
-      <div className="w-full max-w-md">
+    <div className="page-container relative isolate flex justify-center overflow-hidden py-12 lg:py-20">
+      <div className="orb top-0 left-1/2 -z-10 size-[26rem] -translate-x-1/2 bg-champagne/40" aria-hidden />
+      <div className="w-full max-w-md animate-slide-up">
+        <p className="eyebrow-gold mb-2">Your stay</p>
         <h1 className="text-headline-md lg:text-headline-lg">Find my booking</h1>
         <p className="mt-1 text-body-md text-slate">See your stay details, pay a pending booking or cancel. Your reference is in the WhatsApp confirmation.</p>
-        <form onSubmit={handleSubmit((v) => lookup.mutate(v))} noValidate className="card-elevated mt-6 flex flex-col gap-4 p-6">
+        <form
+          onSubmit={handleSubmit((v) => lookup.mutate(v))}
+          noValidate
+          className="card-elevated mt-6 flex flex-col gap-4 bg-white/85 p-6 backdrop-blur-xl sm:p-8"
+        >
           {lookup.error && (
             <p role="alert" className="rounded-lg bg-danger-50 px-4 py-3 text-body-sm text-danger">
               {errorMessage(lookup.error)}

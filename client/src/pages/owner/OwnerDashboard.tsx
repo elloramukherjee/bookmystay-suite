@@ -30,9 +30,9 @@ const CHANNEL_COLOR: Record<string, string> = {
   direct: 'bg-forest',
   ota_mmt: 'bg-terracotta',
   ota_bookingcom: 'bg-terracotta-deep',
-  ota_agoda: 'bg-[#e8946f]',
-  ota_goibibo: 'bg-[#d97a52]',
-  ota_other: 'bg-[#f0b79b]',
+  ota_agoda: 'bg-gold',
+  ota_goibibo: 'bg-[#b08a44]',
+  ota_other: 'bg-champagne',
   walk_in: 'bg-sage',
   phone: 'bg-line-strong',
 };
@@ -87,11 +87,14 @@ function Funnel({ d }: { d: Dashboard }) {
         {steps.map((s, i) => (
           <li
             key={s.label}
-            className={cn('flex flex-col gap-1 rounded-[var(--radius-card)] p-4', i === steps.length - 1 ? 'bg-forest text-white' : 'bg-forest-50')}
+            className={cn(
+              'flex flex-col gap-1 rounded-[var(--radius-card)] p-4',
+              i === steps.length - 1 ? 'bg-gradient-to-br from-forest-soft to-forest-deep text-white shadow-float' : 'bg-forest-50 ring-1 ring-line/60',
+            )}
           >
             <div className="flex items-center justify-between">
-              <span className={cn('text-label-sm uppercase', i === steps.length - 1 ? 'text-forest-200' : 'text-sage')}>Step {i + 1}</span>
-              <s.icon className={cn('size-4', i === steps.length - 1 ? 'text-forest-200' : 'text-terracotta')} aria-hidden />
+              <span className={cn('text-label-sm uppercase', i === steps.length - 1 ? 'text-champagne/80' : 'text-sage')}>Step {i + 1}</span>
+              <s.icon className={cn('size-4', i === steps.length - 1 ? 'text-gold' : 'text-terracotta')} aria-hidden />
             </div>
             <p className={cn('font-serif text-label-lg', i === steps.length - 1 ? 'text-white' : 'text-forest')}>{s.label}</p>
             <p className="num text-[28px] font-bold leading-9">{s.value}</p>
@@ -115,26 +118,28 @@ export function OwnerDashboard() {
 
   return (
     <>
-      <section className="card mb-6 flex flex-col gap-4 p-5 lg:flex-row lg:items-center lg:justify-between lg:p-6">
-        <div>
-          <p className="eyebrow text-terracotta">
+      <section className="relative mb-6 flex flex-col gap-4 overflow-hidden rounded-[var(--radius-sheet)] bg-gradient-to-br from-forest-soft via-forest to-midnight p-6 text-white shadow-lift animate-slide-up lg:flex-row lg:items-center lg:justify-between lg:p-8">
+        <div className="orb -top-24 right-1/4 size-72 bg-gold/20" aria-hidden />
+        <div className="orb -bottom-28 -left-10 size-64 bg-forest-soft/60" aria-hidden />
+        <div className="relative">
+          <p className="eyebrow-gold text-champagne">
             {hotel?.name} · {hotel?.city}
           </p>
-          <h1 className="text-headline-md lg:text-headline-lg">
+          <h1 className="mt-2 text-headline-md text-white lg:text-headline-lg">
             {greeting()}, {user?.name.split(' ')[0]}
           </h1>
-          <p className="text-body-sm text-slate">
+          <p className="text-body-sm text-forest-100">
             {d ? `As of ${formatDay(d.asOf, { weekday: 'long', day: 'numeric', month: 'long' })}` : 'Your property at a glance'}
           </p>
         </div>
         {d && (
-          <div className="flex flex-wrap gap-2">
-            <span className="inline-flex items-center gap-2 rounded-full bg-forest-50 px-4 py-2 text-label-md text-forest">
+          <div className="relative flex flex-wrap gap-2">
+            <span className="glass-dark inline-flex items-center gap-2 rounded-full px-4 py-2 text-label-md shadow-none">
               <BedDouble className="size-4" aria-hidden />
               <span className="num">{d.today.checkInsToday}</span> check-ins · <span className="num">{d.today.checkOutsToday}</span> check-outs today
             </span>
-            <span className="inline-flex items-center gap-2 rounded-full bg-forest-50 px-4 py-2 text-label-md text-forest">
-              <span className="size-2 rounded-full bg-emerald" aria-hidden />
+            <span className="glass-dark inline-flex items-center gap-2 rounded-full px-4 py-2 text-label-md shadow-none">
+              <span className="size-2 rounded-full bg-emerald shadow-[0_0_0_3px_rgba(21,128,61,0.3)]" aria-hidden />
               <span className="num">{d.today.inHouseRooms}</span> of <span className="num">{d.today.totalRooms}</span> rooms occupied (
               <span className="num">{d.today.occupancyPercent}%</span>)
             </span>
@@ -154,8 +159,10 @@ export function OwnerDashboard() {
               aria-selected={period === p.key}
               onClick={() => setPeriod(p.key)}
               className={cn(
-                'shrink-0 rounded-full border px-3.5 py-1.5 text-label-md',
-                period === p.key ? 'border-forest bg-forest text-white' : 'border-line bg-white text-slate',
+                'shrink-0 rounded-full border px-3.5 py-1.5 text-label-md transition-[background-color,border-color,color,box-shadow] duration-300',
+                period === p.key
+                  ? 'border-forest bg-forest text-white shadow-[0_8px_18px_-10px_rgba(10,20,40,0.7)]'
+                  : 'border-line bg-white/80 text-slate hover:border-forest/50 hover:text-forest',
               )}
             >
               {p.label}

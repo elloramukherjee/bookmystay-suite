@@ -36,9 +36,9 @@ function UserMenu() {
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="menu"
         aria-expanded={open}
-        className="flex items-center gap-2 rounded-full py-1 pr-2 pl-1 hover:bg-parchment-alt"
+        className="flex items-center gap-2 rounded-full py-1 pr-2 pl-1 transition-colors hover:bg-forest-50"
       >
-        <span className="flex size-9 items-center justify-center rounded-full bg-forest-100 text-label-md text-forest ring-2 ring-line">
+        <span className="flex size-9 items-center justify-center rounded-full bg-gradient-to-br from-forest-soft to-forest-deep text-label-md text-champagne ring-2 ring-gold/40">
           {initials(user.name)}
         </span>
         <span className="hidden flex-col text-left leading-tight xl:flex">
@@ -48,7 +48,10 @@ function UserMenu() {
         <ChevronDown className="hidden size-4 text-sage xl:block" aria-hidden />
       </button>
       {open && (
-        <div role="menu" className="absolute right-0 z-50 mt-2 w-60 overflow-hidden rounded-xl border border-line bg-white shadow-ambient animate-fade-in">
+        <div
+          role="menu"
+          className="absolute right-0 z-50 mt-2 w-60 overflow-hidden rounded-2xl border border-white/70 bg-white/95 shadow-lift backdrop-blur-xl animate-slide-up"
+        >
           <div className="border-b border-line px-4 py-3">
             <p className="text-label-lg text-ink">{user.name}</p>
             <p className="truncate text-body-sm text-slate">{user.email}</p>
@@ -97,7 +100,7 @@ export function AppHeader() {
   const active = moduleForPath(pathname);
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 shadow-soft backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-line/60 bg-white/75 shadow-soft backdrop-blur-xl backdrop-saturate-150">
       <AnnouncementBar city={hotel?.city} />
       <div className="flex h-16 items-center justify-between gap-4 px-4 lg:h-20 lg:px-10">
         <div className="flex min-w-0 items-center gap-4">
@@ -115,20 +118,27 @@ export function AppHeader() {
                   <p className="truncate font-serif text-label-lg text-forest">{hotel.name}</p>
                   <p className="text-body-sm text-slate">{hotel.city}</p>
                 </div>
-                <span className="num shrink-0 rounded-full bg-forest-50 px-2.5 py-1 text-label-sm text-forest">{hotel.totalRooms} Rooms</span>
+                <span className="num shrink-0 rounded-full bg-terracotta-50 px-2.5 py-1 text-label-sm text-terracotta ring-1 ring-gold/30">
+                  {hotel.totalRooms} Rooms
+                </span>
               </div>
             </>
           )}
         </div>
 
-        <nav aria-label="Modules" className="hidden items-center rounded-full bg-forest-50 p-1 lg:flex">
+        <nav
+          aria-label="Modules"
+          className="hidden items-center rounded-full border border-line/70 bg-parchment-alt/70 p-1 shadow-[inset_0_1px_3px_rgba(10,20,40,0.06)] lg:flex"
+        >
           {MODULE_TABS.filter((t) => can(t.permission)).map((tab) => (
             <NavLink
               key={tab.key}
               to={tab.to}
               className={cn(
-                'rounded-full px-4 py-2 font-serif text-label-lg whitespace-nowrap transition-colors',
-                active === tab.key ? 'bg-forest text-white shadow-ambient' : 'text-forest-soft hover:text-forest',
+                'rounded-full px-4 py-2 font-serif text-label-lg whitespace-nowrap transition-[background-color,color,box-shadow] duration-300',
+                active === tab.key
+                  ? 'bg-gradient-to-b from-forest-soft to-forest text-white shadow-[0_8px_18px_-8px_rgba(10,20,40,0.6)]'
+                  : 'text-forest-soft hover:bg-white/70 hover:text-forest',
               )}
             >
               {tab.label}
@@ -142,7 +152,7 @@ export function AppHeader() {
               href={whatsappLink(hotel.whatsapp)}
               target="_blank"
               rel="noreferrer"
-              className="hidden items-center gap-2 rounded-full bg-forest px-4 py-2.5 text-label-md text-white hover:bg-forest-deep xl:flex"
+              className="hidden items-center gap-2 rounded-full bg-emerald px-4 py-2.5 text-label-md text-white shadow-[0_10px_24px_-12px_rgba(21,128,61,0.7)] transition-[transform,background-color] hover:-translate-y-px hover:bg-emerald/90 xl:flex"
             >
               <MessageSquareText className="size-4" aria-hidden />
               WhatsApp Direct Hotline

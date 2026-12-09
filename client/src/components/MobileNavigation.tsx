@@ -26,7 +26,7 @@ export function MobileNavigation() {
     <>
       <nav
         aria-label="Primary"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-ambient backdrop-blur-md lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-white/70 bg-white/80 pb-[env(safe-area-inset-bottom)] shadow-[0_-12px_32px_-12px_rgba(10,20,40,0.2)] backdrop-blur-xl backdrop-saturate-150 lg:hidden"
       >
         <ul className="grid h-16" style={{ gridTemplateColumns: `repeat(${tabs.length + 1}, minmax(0, 1fr))` }}>
           {tabs.map((item) => (
@@ -40,7 +40,7 @@ export function MobileNavigation() {
               >
                 {({ isActive }) => (
                   <>
-                    {isActive && <span className="absolute top-0 h-[3px] w-8 rounded-b-full bg-forest" aria-hidden />}
+                    {isActive && <span className="absolute top-0 h-[3px] w-8 rounded-b-full bg-gradient-to-r from-champagne to-gold" aria-hidden />}
                     {item.to === '/app' ? <LayoutDashboard className="size-5" aria-hidden /> : <item.icon className="size-5" aria-hidden />}
                     <span className="truncate">{item.to === '/app' ? 'Home' : item.label.split(' ')[0]}</span>
                   </>
@@ -57,7 +57,7 @@ export function MobileNavigation() {
                 moreActive ? 'text-forest' : 'text-sage',
               )}
             >
-              {moreActive && <span className="absolute top-0 h-[3px] w-8 rounded-b-full bg-forest" aria-hidden />}
+              {moreActive && <span className="absolute top-0 h-[3px] w-8 rounded-b-full bg-gradient-to-r from-champagne to-gold" aria-hidden />}
               <Menu className="size-5" aria-hidden />
               More
             </button>

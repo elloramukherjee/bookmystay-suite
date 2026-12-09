@@ -26,7 +26,11 @@ export function StaySearchBar({ initial, onSearch, directDiscountPercent, submit
   };
 
   return (
-    <form onSubmit={submit} className="card-elevated grid gap-3 p-4 lg:grid-cols-[1.6fr_1fr_1fr_auto] lg:items-start lg:p-5" aria-label="Search stays">
+    <form
+      onSubmit={submit}
+      className="glass grid gap-3 rounded-[var(--radius-sheet)] p-4 lg:grid-cols-[1.6fr_1fr_1fr_auto] lg:items-start lg:p-5"
+      aria-label="Search stays"
+    >
       <DateRangePicker
         checkIn={stay.checkIn}
         checkOut={stay.checkOut}
@@ -39,22 +43,24 @@ export function StaySearchBar({ initial, onSearch, directDiscountPercent, submit
         <button
           type="button"
           onClick={() => setGuestsOpen(true)}
-          className="flex w-full flex-col gap-1 rounded-lg border-[1.5px] border-line-strong bg-white px-3.5 py-2 text-left focus:border-forest focus:outline-none"
+          className="flex w-full flex-col gap-1 rounded-xl border-[1.5px] border-line-strong bg-white/90 px-3.5 py-2 text-left transition-[border-color,box-shadow] hover:border-forest/40 focus:border-forest focus:shadow-[0_0_0_4px_rgba(201,164,92,0.18)] focus:outline-none"
           aria-haspopup="dialog"
         >
-          <span className="flex items-center gap-1.5 text-label-sm uppercase text-sage">
+          <span className="flex items-center gap-1.5 text-label-sm uppercase tracking-[0.08em] text-sage">
             <Users className="size-3.5 text-terracotta" aria-hidden /> Guests &amp; rooms
           </span>
           <span className="truncate text-label-lg text-ink">{describeGuests(stay)}</span>
         </button>
       </div>
-      <label className="flex flex-col gap-1 rounded-lg border-[1.5px] border-dashed border-terracotta/60 bg-terracotta-50/50 px-3.5 py-2 focus-within:border-forest">
+      <label className="flex flex-col gap-1 rounded-xl border-[1.5px] border-dashed border-gold/70 bg-terracotta-50/70 px-3.5 py-2 transition-[border-color,box-shadow] focus-within:border-forest focus-within:shadow-[0_0_0_4px_rgba(201,164,92,0.18)]">
         <span className="flex items-center justify-between gap-1.5 text-label-sm uppercase text-terracotta">
           <span className="flex items-center gap-1.5">
             <Tag className="size-3.5" aria-hidden /> Direct promo code
           </span>
           {directDiscountPercent ? (
-            <span className="rounded-full bg-terracotta px-1.5 text-[10px] text-white">{directDiscountPercent}% off already</span>
+            <span className="rounded-full bg-gradient-to-br from-champagne to-gold px-1.5 text-[10px] text-forest-deep">
+              {directDiscountPercent}% off already
+            </span>
           ) : null}
         </span>
         <input

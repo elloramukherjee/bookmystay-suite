@@ -12,7 +12,7 @@ export function Sidebar() {
 
   return (
     <aside
-      className="sticky top-[112px] hidden h-[calc(100vh-112px)] w-64 shrink-0 overflow-y-auto border-r border-line bg-parchment py-6 pr-3 pl-6 lg:block"
+      className="sticky top-[112px] hidden h-[calc(100vh-112px)] w-64 shrink-0 overflow-y-auto border-r border-line/60 bg-gradient-to-b from-white/60 to-parchment-alt/40 py-6 pr-3 pl-5 backdrop-blur lg:block"
       aria-label="Sections"
     >
       <nav className="flex flex-col gap-6">
@@ -30,12 +30,14 @@ export function Sidebar() {
                       end={item.to === '/app'}
                       className={({ isActive }) =>
                         cn(
-                          'flex items-center gap-3 rounded-full px-3 py-2.5 text-label-lg transition-colors',
-                          isActive ? 'bg-forest text-white' : 'text-slate hover:bg-forest-50 hover:text-forest',
+                          'group flex items-center gap-3 rounded-xl px-3 py-2.5 text-label-lg transition-[background-color,color,box-shadow,transform] duration-300',
+                          isActive
+                            ? 'bg-gradient-to-r from-forest to-forest-soft text-white shadow-[0_10px_22px_-12px_rgba(10,20,40,0.7)]'
+                            : 'text-slate hover:translate-x-0.5 hover:bg-white hover:text-forest hover:shadow-soft',
                         )
                       }
                     >
-                      <item.icon className="size-[18px] shrink-0" aria-hidden />
+                      <item.icon className="size-[18px] shrink-0 transition-colors group-aria-[current=page]:text-champagne" aria-hidden />
                       <span className="min-w-0 flex-1 leading-tight">{item.label}</span>
                       {!item.available && (
                         <span className="shrink-0 text-[10px] font-bold text-sage" title={`Ships in phase ${item.phase}`}>

@@ -43,7 +43,7 @@ export function DataTable<T>({ columns, rows, rowKey, loading, error, empty, ren
     <div className={cn('card overflow-hidden', loading && 'opacity-70 transition-opacity')}>
       <table className={cn('w-full border-collapse text-left', renderMobile && 'hidden md:table')}>
         {caption && <caption className="sr-only">{caption}</caption>}
-        <thead className="bg-parchment-alt">
+        <thead className="bg-gradient-to-b from-parchment-alt to-parchment">
           <tr>
             {columns.map((c) => (
               <th
@@ -66,7 +66,10 @@ export function DataTable<T>({ columns, rows, rowKey, loading, error, empty, ren
             <tr
               key={rowKey(row)}
               onClick={onRowClick ? () => onRowClick(row) : undefined}
-              className={cn('align-middle transition-colors', onRowClick && 'cursor-pointer hover:bg-forest-50')}
+              className={cn(
+                'align-middle transition-colors',
+                onRowClick && 'cursor-pointer hover:bg-forest-50/70 hover:shadow-[inset_3px_0_0_var(--color-gold)]',
+              )}
             >
               {columns.map((c) => (
                 <td
@@ -102,7 +105,7 @@ export function DataTable<T>({ columns, rows, rowKey, loading, error, empty, ren
               type="button"
               onClick={() => onPageChange(meta.page - 1)}
               disabled={meta.page <= 1}
-              className="inline-flex size-9 items-center justify-center rounded-full border border-line text-forest disabled:opacity-40"
+              className="inline-flex size-9 items-center justify-center rounded-full border border-line bg-white text-forest shadow-soft transition-colors hover:border-forest disabled:opacity-40"
               aria-label="Previous page"
             >
               <ChevronLeft className="size-4" />
@@ -111,7 +114,7 @@ export function DataTable<T>({ columns, rows, rowKey, loading, error, empty, ren
               type="button"
               onClick={() => onPageChange(meta.page + 1)}
               disabled={meta.page >= meta.totalPages}
-              className="inline-flex size-9 items-center justify-center rounded-full border border-line text-forest disabled:opacity-40"
+              className="inline-flex size-9 items-center justify-center rounded-full border border-line bg-white text-forest shadow-soft transition-colors hover:border-forest disabled:opacity-40"
               aria-label="Next page"
             >
               <ChevronRight className="size-4" />

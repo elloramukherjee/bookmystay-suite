@@ -29,27 +29,38 @@ export function RoomCard({ result, nights, rooms, selectedPlanId, onSelectPlan, 
   const photo = roomType.photos[0];
 
   return (
-    <article className={cn('card overflow-hidden', !bookable && 'opacity-80')} aria-labelledby={`room-${roomType.id}`}>
-      <div className="relative">
+    <article
+      className={cn(
+        'card group overflow-hidden transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] md:grid md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]',
+        bookable ? 'hover:-translate-y-1 hover:shadow-lift' : 'opacity-80',
+      )}
+      aria-labelledby={`room-${roomType.id}`}
+    >
+      <div className="relative overflow-hidden">
         {photo ? (
-          <ImageWithFallback src={photo.url} alt={photo.alt} className="aspect-[16/10] w-full object-cover" />
+          <ImageWithFallback
+            src={photo.url}
+            alt={photo.alt}
+            className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05] md:aspect-auto md:h-full md:min-h-[320px]"
+          />
         ) : (
-          <div className="flex aspect-[16/10] items-center justify-center bg-forest-50 text-forest-200">
+          <div className="flex aspect-[16/10] h-full items-center justify-center bg-gradient-to-br from-forest-50 to-parchment-alt text-forest-200">
             <BedDouble className="size-10" aria-hidden />
           </div>
         )}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-midnight/45 via-transparent to-midnight/10" aria-hidden />
         <div className="absolute inset-x-3 top-3 flex flex-wrap justify-between gap-2">
           {roomType.tags[0] ? <StatusBadge tone="forest">{roomType.tags[0]}</StatusBadge> : <span />}
           {saving > 0 && <StatusBadge tone="accent">Save {formatINR(saving)} direct</StatusBadge>}
         </div>
         {bookable && available <= 2 && (
-          <span className="absolute bottom-3 left-3 rounded-full bg-white/95 px-3 py-1 text-label-sm uppercase text-terracotta">
+          <span className="glass absolute bottom-3 left-3 rounded-full px-3 py-1 text-label-sm uppercase text-terracotta shadow-none">
             Only {available} left for your dates
           </span>
         )}
       </div>
 
-      <div className="flex flex-col gap-4 p-4 sm:p-5">
+      <div className="flex flex-col gap-4 p-4 sm:p-6">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0">
             <h3 id={`room-${roomType.id}`} className="text-headline-sm">
@@ -65,7 +76,7 @@ export function RoomCard({ result, nights, rooms, selectedPlanId, onSelectPlan, 
           <div className="shrink-0 text-left sm:text-right">
             {otaPerNight && otaPerNight > perNight && <p className="num text-body-sm text-sage line-through">OTA {formatINR(otaPerNight)}</p>}
             <p>
-              <span className="num text-[24px] font-bold text-forest">{formatINR(perNight)}</span>
+              <span className="num text-[26px] font-bold tracking-tight text-forest">{formatINR(perNight)}</span>
               <span className="text-body-sm text-slate"> / night</span>
             </p>
             <p className="text-label-sm text-sage">incl. GST · {formatINR(q.totalPaise)} total</p>
@@ -75,7 +86,7 @@ export function RoomCard({ result, nights, rooms, selectedPlanId, onSelectPlan, 
         {roomType.amenities.length > 0 && (
           <ul className="flex flex-wrap gap-1.5">
             {roomType.amenities.slice(0, 5).map((a) => (
-              <li key={a} className="inline-flex items-center gap-1 rounded-full border border-line bg-white px-2.5 py-1 text-label-md text-slate">
+              <li key={a} className="inline-flex items-center gap-1 rounded-full border border-line bg-parchment/60 px-2.5 py-1 text-label-md text-slate">
                 <Check className="size-3 text-emerald" aria-hidden />
                 {a}
               </li>
@@ -94,8 +105,8 @@ export function RoomCard({ result, nights, rooms, selectedPlanId, onSelectPlan, 
                   <label
                     key={id ?? 'default'}
                     className={cn(
-                      'flex cursor-pointer items-center justify-between gap-3 rounded-lg border-[1.5px] px-3 py-2.5',
-                      active ? 'border-forest bg-forest-50' : 'border-line',
+                      'flex cursor-pointer items-center justify-between gap-3 rounded-xl border-[1.5px] px-3 py-2.5 transition-[border-color,background-color,box-shadow] duration-200',
+                      active ? 'border-forest bg-forest-50 shadow-[0_0_0_3px_rgba(201,164,92,0.2)]' : 'border-line hover:border-forest/40',
                     )}
                   >
                     <span className="flex items-center gap-2">
@@ -117,7 +128,7 @@ export function RoomCard({ result, nights, rooms, selectedPlanId, onSelectPlan, 
         )}
 
         {roomType.directPrivilege && (
-          <p className="flex items-center gap-2 rounded-lg bg-emerald-50 px-3 py-2 text-body-sm text-emerald">
+          <p className="flex items-center gap-2 rounded-xl border border-emerald/15 bg-emerald-50 px-3 py-2.5 text-body-sm text-emerald">
             <Sparkles className="size-4 shrink-0" aria-hidden />
             <span>
               <strong className="font-semibold">Direct privilege:</strong> {roomType.directPrivilege}
